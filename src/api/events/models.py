@@ -35,7 +35,7 @@ class EventModel(TimescaleModel, table=True): # swapped SQLModel with TimescaleM
         nullable=False
     ) """
     __chunk_time_interval__="INTERVAL 1 day" # create a chunk every 1 day
-    __drop_after__= "INTERVAL 3 days" # the created chunk is deleted 3 days after its creation(could be any time 1 month, 2 months ...)
+    """   __drop_after__= "INTERVAL 3 days" # the created chunk is deleted 3 days after its creation(could be any time 1 month, 2 months ...) """
 class EventCreateSchema(SQLModel): 
     page: str
     user_agent: Optional[str] = Field(default="", index=True) # browser
