@@ -7,7 +7,7 @@ path
 description
 
 """
-
+""" 
 class EventSchema(BaseModel): 
     # design how the event is gonna be returned 
     id: int
@@ -25,3 +25,4 @@ class EventCreateSchema(BaseModel):
 class EventUpdateSchema(BaseModel): 
     description: str
 
+ """

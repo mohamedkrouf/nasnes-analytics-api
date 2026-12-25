@@ -33,12 +33,11 @@ app.include_router(event_router, prefix="/api/events")
 
 @app.get("/")
 def read_root():
-    return {"mohamed": "krouf"}
-
-
-@app.get("/items/{item_id}")
-def read_item(item_id: int, q: str | None = None):
-    return {"item_id": item_id, "q": q}
+    return {
+        "name": "NasNes Analytics API",
+        "status": "running",
+        "docs": "/docs",
+    }
 
 # defining our health check function (go see notes.md)
 @app.get("/healthz")
