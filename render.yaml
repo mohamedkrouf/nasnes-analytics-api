@@ -1,0 +1,18 @@
+
+services:
+  - type: web
+    name: nasnes-analytics-api
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /healthz
+
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: timescaledb
+          property: connectionString
+
+      - key: DB_TIMEZONE
+        value: UTC
