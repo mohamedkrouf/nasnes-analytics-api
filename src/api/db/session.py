@@ -13,8 +13,8 @@ engine = timescaledb.create_engine(DATABASE_URL, timezone=DB_TIMEZONE) # changed
 def init_db():# initialize db
     print("creating database")
     SQLModel.metadata.create_all(engine) # connect to the db & make sure it has all the tables we created (EventSchema)
-    #print("creating hypertables")
-    #timescaledb.metadata.create_all(engine) # will look for all the TimescaleModels and create a hypertable from them
+    print("creating hypertables")
+    timescaledb.metadata.create_all(engine) # will look for all the TimescaleModels and create a hypertable from them
     
 # session function, basically provides a db session so u can interact with the db, and then do some cleaning
 # basically what yield does is called first a generator function when the func is called it gives a value to fast api or the consumer 
